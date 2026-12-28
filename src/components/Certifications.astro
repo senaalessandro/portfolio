@@ -4,7 +4,10 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const revealDelays = ['', 'delay-100', 'delay-200'];
+
+const officialCertifications = certifications.filter((item) => item.category === 'certification');
+const badgesAndCourses = certifications.filter((item) => item.category === 'badge');
+const revealDelays = ['', 'delay-100', 'delay-200', 'delay-300'];
 ---
 
 <section id="certificazioni" class="relative isolate py-20">
@@ -12,63 +15,177 @@ const revealDelays = ['', 'delay-100', 'delay-200'];
   <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 -z-10 flex items-end justify-center md:justify-end">
     <div class="h-[380px] w-[600px] translate-x-12 md:translate-x-16 md:mr-[5%] mb-8 rounded-full bg-gradient-to-tl from-blue-500/12 via-cyan-400/10 to-transparent dark:from-blue-700/15 dark:via-indigo-500/12 dark:to-transparent blur-3xl"></div>
   </div>
+
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16 reveal">
       <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl transition-colors">{t('certifications.title')}</h2>
       <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 transition-colors">{t('certifications.subtitle')}</p>
     </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
-      {certifications.map((cert, index) => (
-        <div class={`reveal ${revealDelays[index % 3]} flex`.trim()}>
-        <a 
-          href={cert.verifyUrl} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="group relative overflow-hidden flex flex-col w-full rounded-2xl bg-white/80 dark:bg-slate-800/55 backdrop-blur-md border border-slate-300/90 dark:border-slate-700/80 shadow-sm p-8 hover:-translate-y-1 hover:bg-white/90 dark:hover:bg-slate-800/75 hover:border-blue-400/60 dark:hover:border-cyan-400/50 hover:shadow-lg hover:shadow-blue-500/10 dark:hover:shadow-cyan-500/15 transition-all duration-300 min-h-[320px]"
-        >
-          <!-- Top Highlight -->
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 dark:via-blue-400/35 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-          ></div>
 
-          <!-- Internal Hover Glow -->
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.08),transparent_65%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.12),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          ></div>
-          <!-- Sfondo animato -->
-          <div class="absolute top-0 right-0 p-4 opacity-15 dark:opacity-5 group-hover:opacity-25 dark:group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
-             <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-24 h-24 object-contain dark:hidden" />
-             <img src={cert.bgIconDark} alt="" aria-hidden="true" class="w-24 h-24 object-contain hidden dark:block" />
+    <!-- Sotto-sezione 1: Certificazioni Ufficiali / Con Esame -->
+    <div class="max-w-4xl mx-auto mb-14">
+      <div class="flex items-center gap-3 mb-6 reveal">
+        <span class="h-6 w-1 rounded-full bg-gradient-to-b from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300" aria-hidden="true"></span>
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors">
+          {t('certifications.examsTitle')}
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
+        {officialCertifications.map((cert, index) => (
+          <div class={`reveal ${revealDelays[index % 2]} flex`.trim()}>
+            <a
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative overflow-hidden flex flex-col w-full rounded-2xl bg-white/85 dark:bg-slate-800/65 backdrop-blur-md border border-blue-300/75 dark:border-blue-500/35 shadow-md shadow-blue-500/5 dark:shadow-cyan-500/5 p-6 hover:-translate-y-1.5 hover:bg-white/95 dark:hover:bg-slate-800/80 hover:border-blue-500/75 dark:hover:border-cyan-400/65 hover:shadow-xl hover:shadow-blue-500/15 dark:hover:shadow-cyan-500/20 transition-all duration-300"
+            >
+              <!-- Top Highlight -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 dark:via-cyan-400/55 to-transparent opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+
+              <!-- Internal Hover Glow -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.10),transparent_65%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.16),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+
+              <!-- Sfondo animato -->
+              <div class="absolute top-0 right-0 p-4 opacity-15 dark:opacity-5 group-hover:opacity-25 dark:group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
+                {cert.bgIconLight === cert.bgIconDark ? (
+                  <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-24 h-24 object-contain" />
+                ) : (
+                  <>
+                    <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-24 h-24 object-contain dark:hidden" />
+                    <img src={cert.bgIconDark} alt="" aria-hidden="true" class="w-24 h-24 object-contain hidden dark:block" />
+                  </>
+                )}
+              </div>
+
+              <!-- Top: Badge -->
+              <div class="mb-4 relative z-10 h-28 flex items-center justify-start">
+                {cert.badgeSrcDark ? (
+                  <>
+                    <img src={cert.badgeSrc} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-28 h-28 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300 dark:hidden" />
+                    <img src={cert.badgeSrcDark} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-28 h-28 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300 hidden dark:block" />
+                  </>
+                ) : (
+                  <img src={cert.badgeSrc} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-28 h-28 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300" />
+                )}
+              </div>
+
+              <!-- Middle: Titolo -->
+              <div class="flex-grow relative z-10">
+                <h4 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-2 transition-colors">{cert.title}</h4>
+              </div>
+
+              <!-- Bottom: Dettagli -->
+              <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between relative z-10 transition-colors">
+                <div class="flex flex-col">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1 transition-colors">{cert.vendor}</span>
+                  <span class="text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors">{cert.date}</span>
+                </div>
+
+                <div class="flex-shrink-0 w-11 h-11 bg-slate-50 dark:bg-slate-700 rounded-lg flex items-center justify-center ring-1 ring-inset ring-slate-200 dark:ring-slate-600 transition-colors">
+                  {cert.logoLight === cert.logoDark ? (
+                    <img src={cert.logoLight} alt={cert.vendor} class="w-6 h-6 object-contain" />
+                  ) : (
+                    <>
+                      <img src={cert.logoLight} alt={cert.vendor} class="w-6 h-6 object-contain dark:hidden" />
+                      <img src={cert.logoDark} alt={cert.vendor} class="w-6 h-6 object-contain hidden dark:block" />
+                    </>
+                  )}
+                </div>
+              </div>
+            </a>
           </div>
-          
-          <!-- Top: Badge -->
-          <div class="mb-6 relative z-10 h-36 flex items-center justify-start">
-            <img src={cert.badgeSrc} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-36 h-36 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300" />
+        ))}
+      </div>
+    </div>
+
+    <!-- Sotto-sezione 2: Badge e Corsi -->
+    <div>
+      <div class="flex items-center gap-3 mb-7 reveal">
+        <span class="h-5 w-1 rounded-full bg-slate-400/80 dark:bg-slate-500/80" aria-hidden="true"></span>
+        <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 transition-colors">
+          {t('certifications.badgesTitle')}
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
+        {badgesAndCourses.map((cert, index) => (
+          <div class={`reveal ${revealDelays[index % 4]} flex`.trim()}>
+            <a
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative overflow-hidden flex flex-col w-full rounded-2xl bg-white/75 dark:bg-slate-800/45 backdrop-blur-md border border-slate-300/85 dark:border-slate-700/75 shadow-sm p-6 hover:-translate-y-1 hover:bg-white/90 dark:hover:bg-slate-800/70 hover:border-blue-400/60 dark:hover:border-cyan-400/50 hover:shadow-lg hover:shadow-blue-500/10 dark:hover:shadow-cyan-500/15 transition-all duration-300 min-h-[270px]"
+            >
+              <!-- Top Highlight -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/25 dark:via-blue-400/30 to-transparent opacity-75 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+
+              <!-- Internal Hover Glow -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.07),transparent_65%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.11),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+
+              <!-- Sfondo animato -->
+              <div class="absolute top-0 right-0 p-3.5 opacity-15 dark:opacity-5 group-hover:opacity-25 dark:group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
+                {cert.bgIconLight === cert.bgIconDark ? (
+                  <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-20 h-20 object-contain" />
+                ) : (
+                  <>
+                    <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-20 h-20 object-contain dark:hidden" />
+                    <img src={cert.bgIconDark} alt="" aria-hidden="true" class="w-20 h-20 object-contain hidden dark:block" />
+                  </>
+                )}
+              </div>
+
+              <!-- Top: Badge / Logo Principale -->
+              <div class="mb-5 relative z-10 h-24 flex items-center justify-start">
+                {cert.badgeSrcDark ? (
+                  <>
+                    <img src={cert.badgeSrc} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-24 h-24 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300 dark:hidden" />
+                    <img src={cert.badgeSrcDark} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-24 h-24 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300 hidden dark:block" />
+                  </>
+                ) : (
+                  <img src={cert.badgeSrc} alt={`${t('certifications.badgeAltPrefix')} ${cert.title}`} class="w-24 h-24 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300" />
+                )}
+              </div>
+
+              <!-- Middle: Titolo -->
+              <div class="flex-grow relative z-10">
+                <h4 class="text-base font-bold text-slate-900 dark:text-white leading-snug mb-2 transition-colors">{cert.title}</h4>
+              </div>
+
+              <!-- Bottom: Dettagli -->
+              <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between gap-2 relative z-10 transition-colors">
+                <div class="flex flex-col min-w-0">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-0.5 truncate transition-colors">{cert.vendor}</span>
+                  <span class="text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors">{cert.date}</span>
+                </div>
+
+                <div class="flex-shrink-0 w-10 h-10 bg-slate-50 dark:bg-slate-700 rounded-lg flex items-center justify-center ring-1 ring-inset ring-slate-200 dark:ring-slate-600 transition-colors">
+                  {cert.logoLight === cert.logoDark ? (
+                    <img src={cert.logoLight} alt={cert.vendor} class="w-6 h-6 object-contain" />
+                  ) : (
+                    <>
+                      <img src={cert.logoLight} alt={cert.vendor} class="w-6 h-6 object-contain dark:hidden" />
+                      <img src={cert.logoDark} alt={cert.vendor} class="w-6 h-6 object-contain hidden dark:block" />
+                    </>
+                  )}
+                </div>
+              </div>
+            </a>
           </div>
-          
-          <!-- Middle: Titolo -->
-          <div class="flex-grow relative z-10">
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-tight mb-2 transition-colors">{cert.title}</h3>
-          </div>
-          
-          <!-- Bottom: Dettagli -->
-          <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between relative z-10 transition-colors">
-            <div class="flex flex-col">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1 transition-colors">{cert.vendor}</span>
-              <span class="text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors">{cert.date}</span>
-            </div>
-            
-            <div class="flex-shrink-0 w-12 h-12 bg-slate-50 dark:bg-slate-700 rounded-lg flex items-center justify-center ring-1 ring-inset ring-slate-200 dark:ring-slate-600 transition-colors">
-              <img src={cert.logoLight} alt={cert.vendor} class="w-7 h-7 object-contain dark:hidden" />
-              <img src={cert.logoDark} alt={cert.vendor} class="w-7 h-7 object-contain hidden dark:block" />
-            </div>
-          </div>
-        </a>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 </section>
