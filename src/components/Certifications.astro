@@ -23,7 +23,7 @@ const revealDelays = ['', 'delay-100', 'delay-200', 'delay-300'];
     </div>
 
     <!-- Sotto-sezione 1: Certificazioni Ufficiali / Con Esame -->
-    <div class="max-w-4xl mx-auto mb-14">
+    <div class="max-w-3xl mx-auto mb-14">
       <div class="flex items-center gap-3 mb-6 reveal">
         <span class="h-6 w-1 rounded-full bg-gradient-to-b from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300" aria-hidden="true"></span>
         <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors">
@@ -53,7 +53,7 @@ const revealDelays = ['', 'delay-100', 'delay-200', 'delay-300'];
               ></div>
 
               <!-- Sfondo animato -->
-              <div class="absolute top-0 right-0 p-4 opacity-15 dark:opacity-5 group-hover:opacity-25 dark:group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
+              <div class="absolute top-2 right-3 p-2 opacity-15 dark:opacity-5 group-hover:opacity-25 dark:group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
                 {cert.bgIconLight === cert.bgIconDark ? (
                   <img src={cert.bgIconLight} alt="" aria-hidden="true" class="w-24 h-24 object-contain" />
                 ) : (
@@ -106,7 +106,7 @@ const revealDelays = ['', 'delay-100', 'delay-200', 'delay-300'];
     </div>
 
     <!-- Sotto-sezione 2: Badge e Corsi -->
-    <div>
+    <div class="max-w-[960px] mx-auto">
       <div class="flex items-center gap-3 mb-7 reveal">
         <span class="h-5 w-1 rounded-full bg-slate-400/80 dark:bg-slate-500/80" aria-hidden="true"></span>
         <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 transition-colors">
@@ -114,9 +114,9 @@ const revealDelays = ['', 'delay-100', 'delay-200', 'delay-300'];
         </h3>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
+      <div class="flex flex-wrap justify-center items-stretch gap-6">
         {badgesAndCourses.map((cert, index) => (
-          <div class={`reveal ${revealDelays[index % 4]} flex`.trim()}>
+          <div class={`reveal ${revealDelays[index % 3]} flex w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]`.trim()}>
             <a
               href={cert.verifyUrl}
               target="_blank"

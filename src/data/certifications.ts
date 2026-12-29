@@ -67,6 +67,18 @@ export const certifications: CertificationItem[] = [
 
   // Badge e Corsi (ordine cronologico decrescente)
   {
+    title: 'Claude Academy: Claude Code in Action',
+    vendor: 'Anthropic',
+    date: '12/2026',
+    verifyUrl: 'https://academy.claude.com/verify/2a197cecea3a9a9eb078191318e9de15',
+    category: 'badge',
+    badgeSrc: '/badges/claude-code-in-action.png',
+    bgIconLight: '/logos/claude.png',
+    bgIconDark: '/logos/claude.png',
+    logoLight: '/logos/anthropic-dark.png',
+    logoDark: '/logos/anthropic-white.png',
+  },
+  {
     title: 'Claude Academy: Claude Code 101',
     vendor: 'Anthropic',
     date: '12/2026',
